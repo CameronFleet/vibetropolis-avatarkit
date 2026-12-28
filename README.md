@@ -8,7 +8,7 @@
 
 Build a character who can walk down the street and into a game. **One JSON file** holds the silhouette, joints, colours, materials and gait. Check it locally, draw six views and watch it move in the browser.
 
-**[Character guide](AVATARS.md) · [Format](format.d.ts) · [Examples](examples) · [Contribute](CONTRIBUTING.md) · [GameKit ↗](https://github.com/CameronFleet/vibetropolis-gamekit)**
+**[Add an avatar ↗](https://vibetropolis.com/#add-avatar) · [Character guide](AVATARS.md) · [Format](format.d.ts) · [Examples](examples) · [Contribute](CONTRIBUTING.md) · [GameKit ↗](https://github.com/CameronFleet/vibetropolis-gamekit)**
 
 ## Meet the cast
 
