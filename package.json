@@ -1,0 +1,28 @@
+{
+  "name": "@threejsverse/avatarkit",
+  "version": "0.1.0",
+  "description": "Design, check and animate a Vibetropolis character from one JSON file.",
+  "private": true,
+  "license": "SEE LICENSE IN LICENCE.md",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./format.d.ts"
+    },
+    "./examples/*": "./examples/*",
+    "./*": "./src/*.js"
+  },
+  "types": "./format.d.ts",
+  "scripts": {
+    "test": "bun test",
+    "check": "bun tools/avatar.mjs",
+    "viewer": "bun tools/viewer.mjs"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CameronFleet/vibetropolis-avatarkit.git"
+  }
+}

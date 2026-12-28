@@ -1,0 +1,108 @@
+{
+  "avatar": 1,
+  "id": "fishcoat",
+  "name": "Fish Coat",
+  "by": "Vibetropolis",
+  "about": "Knitted coat, odd boots, never lost.",
+  "style": {"kind": "clay", "size": 1},
+  "gait": {"kind": "bouncy"},
+  "colours": {"skin": "#c48a62", "hair": "#2a1f33", "main": "#2447c9", "trim": "#f2c230", "legs": "#2b2730", "boot": "#f4f0e6"},
+  "rig": {"hips": [0, 0.5, 0], "spine": [0, 0.68, 0], "head": [0, 1.13, 0], "upperArm": [0.2, 1.01, 0], "lowerArm": [0.27, 0.835, 0], "hand": [0.325, 0.675, 0], "upperLeg": [0.125, 0.5, 0], "lowerLeg": [0.13, 0.3, 0], "foot": [0.135, 0.1, 0]},
+  "parts": {
+    "body": [
+      {"shape": "ball", "on": "head", "at": [0, 0.25, 0], "size": [0.272, 0.258, 0.257], "seg": 26, "colour": "skin", "mat": "dough"},
+      {"shape": "ball", "on": "head", "both": true, "at": [0.266, 0.225, 0], "size": [0.034, 0.058, 0.05], "colour": "skin", "mat": "dough"},
+      {"shape": "ball", "on": "head", "both": true, "at": [0.101, 0.252, 0.236], "size": [0.033, 0.046, 0.022], "seg": 12, "colour": "#17131a", "shine": 0.12},
+      {"shape": "ball", "on": "head", "both": true, "at": [0.112, 0.274, 0.254], "size": 0.0095, "seg": 6, "colour": "#ffffff", "glow": 0.9, "fine": true},
+      {"shape": "ball", "on": "head", "at": [0, 0.188, 0.262], "size": [0.034, 0.03, 0.03], "seg": 12, "colour": "#a8653f", "mat": "dough"},
+      {"shape": "ball", "on": "hand", "at": [0.008, -0.045, 0.004], "size": [0.05, 0.066, 0.058], "colour": "skin", "mat": "dough", "seg": 12},
+      {"shape": "ball", "on": "hand", "at": [-0.022, -0.026, 0.045], "size": [0.02, 0.034, 0.022], "turn": [-30, 0, 0], "colour": "skin", "mat": "dough", "seg": 8, "fine": true}
+    ],
+    "top": [
+      {"shape": "limb", "chain": "body", "bend": 0.1, "drape": 0.55, "smooth": 2, "seg": 34, "folds": 8, "colour": "main", "mat": "knit", "rings": [[-0.22, 0.342, 0.326, 0, 0, 2, 0.03], [0.05, 0.342, 0.326, 0, 0, 2, 0.028], [0.56, 0.314, 0.297, 0, 0, 2, 0.02], [1.15, 0.265, 0.246, 0, 0, 2, 0.009], [1.53, 0.226, 0.204, 0, 0, 2, 0], [1.76, 0.196, 0.172, 0, 0, 2, 0], [1.9, 0.14, 0.13], [1.94, 0.1, 0.1]]},
+      {"shape": "limb", "chain": "body", "bend": 0.1, "drape": 0.55, "seg": 34, "folds": 8, "colour": "trim", "mat": "dough", "smooth": 2, "rings": [[-0.29, 0.33, 0.314, 0, 0, 2, 0.03], [-0.25, 0.358, 0.342, 0, 0, 2, 0.03], [-0.05, 0.37, 0.354, 0, 0, 2, 0.029], [0.18, 0.36, 0.344, 0, 0, 2, 0.026], [0.24, 0.325, 0.308, 0, 0, 2, 0.024]]},
+      {"shape": "loft", "on": "spine", "hollow": true, "smooth": 2, "seg": 22, "colour": "trim", "mat": "knit", "rings": [[0.355, 0.172, 0.158], [0.385, 0.196, 0.18], [0.45, 0.192, 0.178], [0.505, 0.18, 0.17], [0.52, 0.163, 0.155], [0.5, 0.145, 0.14]]},
+      {"shape": "tube", "on": "spine", "r": 0.0085, "smooth": 3, "seg": 6, "path": [[0, 0.36, 0.182], [0, 0.23, 0.213], [0, 0.07, 0.25], [0, -0.05, 0.288]], "colour": "trim", "glow": 1.6},
+      {"shape": "tube", "on": "spine", "r": [0.012, 0.019, 0.012], "smooth": 2, "seg": 8, "path": [[-0.045, 0.2, 0.225], [0, 0.2, 0.235], [0.045, 0.2, 0.225]], "colour": "#f6e6c4", "mat": "leather"},
+      {"shape": "tube", "on": "spine", "r": [0.012, 0.019, 0.012], "smooth": 2, "seg": 8, "path": [[-0.05, 0.06, 0.258], [0, 0.06, 0.268], [0.05, 0.06, 0.258]], "colour": "#f6e6c4", "mat": "leather"},
+      {"shape": "box", "on": "spine", "both": true, "at": [0.168, -0.03, 0.222], "turn": [-16, 36, 0], "size": [0.115, 0.1, 0.022], "edge": 0.01, "colour": "main", "mat": "knit"},
+      {"shape": "box", "on": "spine", "both": true, "at": [0.166, 0.018, 0.221], "turn": [-16, 36, 0], "size": [0.125, 0.032, 0.034], "edge": 0.012, "colour": "trim", "mat": "dough"},
+      {"shape": "limb", "chain": "arm", "smooth": 2, "seg": 16, "colour": "main", "mat": "knit", "rings": [[-0.24, 0.035, 0.04], [-0.16, 0.068, 0.072], [0, 0.084, 0.088], [0.5, 0.082, 0.084], [1, 0.084, 0.084], [1.7, 0.09, 0.09]]},
+      {"shape": "limb", "chain": "arm", "smooth": 2, "seg": 16, "colour": "trim", "mat": "dough", "rings": [[1.52, 0.086, 0.086], [1.58, 0.1, 0.1], [1.78, 0.104, 0.104], [1.94, 0.099, 0.099], [2, 0.08, 0.08]]}
+    ],
+    "legs": [
+      {"shape": "limb", "chain": "leg", "rings": [[-0.1, 0.07], [0.5, 0.074], [1, 0.07], [1.6, 0.066]], "colour": "legs", "mat": "cloth", "seg": 12}
+    ],
+    "feet": [
+      {"shape": "limb", "chain": "leg", "seg": 16, "smooth": 2, "colour": "boot", "colourRight": "trim", "mat": "leather", "rings": [[1.06, 0.085], [1.12, 0.1], [1.24, 0.101], [1.32, 0.088], [1.7, 0.084], [2.1, 0.09]]},
+      {"shape": "ball", "on": "foot", "at": [0, -0.028, 0.05], "size": [0.092, 0.07, 0.148], "square": 2.3, "seg": 16, "colour": "boot", "colourRight": "trim", "mat": "leather"},
+      {"shape": "loft", "on": "foot", "rings": [[-0.1, 0.09, 0.148, 0, 0.05, 2.4], [-0.068, 0.095, 0.153, 0, 0.05, 2.4]], "sharp": true, "seg": 16, "colour": "legs", "mat": "leather"}
+    ]
+  },
+  "options": {
+    "hair": {
+      "Quiff": [
+        {"shape": "ball", "on": "head", "at": [0, 0.298, -0.045], "turn": [-16, 0, 0], "size": [0.288, 0.282, 0.285], "cut": [0, 90], "shut": false, "seg": 24, "colour": "hair", "mat": "hair"},
+        {"shape": "tube", "on": "head", "seg": 16, "smooth": 3, "colour": "hair", "mat": "hair", "path": [[0.1, 0.36, -0.14], [0.03, 0.46, -0.01], [-0.055, 0.535, 0.1], [-0.18, 0.58, 0.18], [-0.31, 0.535, 0.22], [-0.355, 0.44, 0.225], [-0.3, 0.375, 0.235]], "r": [0.21, 0.205, 0.175, 0.145, 0.105, 0.07, 0.012]},
+        {"shape": "tube", "on": "head", "seg": 12, "smooth": 3, "colour": "hair", "mat": "hair", "path": [[0.19, 0.36, -0.1], [0.17, 0.47, 0.05], [0.07, 0.53, 0.18], [-0.06, 0.535, 0.262], [-0.15, 0.49, 0.29]], "r": [0.11, 0.115, 0.092, 0.055, 0.008]},
+        {"shape": "tube", "on": "head", "seg": 12, "smooth": 3, "colour": "hair", "mat": "hair", "path": [[0.24, 0.29, -0.05], [0.245, 0.39, 0.07], [0.18, 0.44, 0.18], [0.07, 0.44, 0.255]], "r": [0.06, 0.075, 0.058, 0.008]},
+        {"shape": "tube", "on": "head", "seg": 12, "smooth": 3, "colour": "hair", "mat": "hair", "path": [[-0.1, 0.44, -0.12], [-0.2, 0.47, 0.0], [-0.27, 0.41, 0.09], [-0.275, 0.31, 0.12]], "r": [0.11, 0.1, 0.065, 0.008]}
+      ],
+      "Buns": [
+        {"shape": "ball", "on": "head", "at": [0, 0.298, -0.04], "turn": [-14, 0, 0], "size": [0.288, 0.285, 0.285], "cut": [0, 91], "shut": false, "seg": 24, "colour": "hair", "mat": "hair"},
+        {"shape": "tube", "on": "head", "both": true, "seg": 14, "colour": "hair", "mat": "hair", "coil": {"turns": 2.2, "rings": [[0, 0.115], [0.09, 0.105], [0.16, 0.045], [0.19, 0.01]]}, "r": [0.066], "at": [0.245, 0.48, -0.04], "turn": [0, 0, -38]},
+        {"shape": "tube", "on": "head", "both": true, "loop": true, "seg": 8, "r": 0.02, "smooth": 3, "path": [[0.1, 0, 0], [0, 0, 0.1], [-0.1, 0, 0], [0, 0, -0.1]], "at": [0.212, 0.448, -0.04], "turn": [0, 0, -38], "colour": "trim", "mat": "dough"}
+      ],
+      "Spikes": [
+        {"shape": "ball", "on": "head", "at": [0, 0.298, -0.045], "turn": [-14, 0, 0], "size": [0.286, 0.275, 0.283], "cut": [0, 91], "shut": false, "seg": 24, "colour": "hair", "mat": "hair"},
+        {"shape": "tube", "on": "head", "seg": 10, "colour": "hair", "mat": "hair", "path": [[0, 0.46, 0.06], [0, 0.63, 0.13], [0.01, 0.8, 0.24]], "r": [0.13, 0.085, 0.004]},
+        {"shape": "tube", "on": "head", "both": true, "seg": 10, "colour": "hair", "mat": "hair", "path": [[0.12, 0.44, 0.03], [0.22, 0.58, 0.08], [0.33, 0.7, 0.14]], "r": [0.12, 0.075, 0.004]},
+        {"shape": "tube", "on": "head", "seg": 10, "colour": "hair", "mat": "hair", "path": [[0, 0.47, -0.12], [0, 0.63, -0.21], [0, 0.76, -0.33]], "r": [0.13, 0.085, 0.004]},
+        {"shape": "tube", "on": "head", "both": true, "seg": 10, "colour": "hair", "mat": "hair", "path": [[0.18, 0.34, -0.12], [0.33, 0.42, -0.18], [0.47, 0.47, -0.22]], "r": [0.12, 0.07, 0.004]},
+        {"shape": "tube", "on": "head", "seg": 10, "colour": "hair", "mat": "hair", "path": [[0, 0.32, -0.22], [0, 0.34, -0.39], [0, 0.31, -0.53]], "r": [0.13, 0.08, 0.004]}
+      ],
+      "Bowl": [
+        {"shape": "ball", "on": "head", "at": [0, 0.268, -0.03], "turn": [-9, 0, 0], "size": [0.334, 0.33, 0.342], "cut": [0, 92], "shut": false, "seg": 28, "colour": "hair", "mat": "hair"},
+        {"shape": "tube", "on": "head", "loop": true, "seg": 8, "smooth": 4, "r": 0.022, "path": [[0.316, 0, 0], [0.223, 0, 0.23], [0, 0, 0.324], [-0.223, 0, 0.23], [-0.316, 0, 0], [-0.223, 0, -0.23], [0, 0, -0.324], [0.223, 0, -0.23]], "at": [0, 0.262, -0.03], "turn": [-9, 0, 0], "colour": "hair", "mat": "hair"}
+      ]
+    },
+    "mark": {
+      "Fish": [
+        {"shape": "plate", "on": "spine", "at": [0, 0.15, -0.244], "turn": [-14, 180, 0], "thick": 0.03, "colour": "trim", "glow": 0.25, "outline": [[-0.145, 0.08], [-0.065, 0.007], [-0.03, 0.04], [0.02, 0.06], [0.065, 0.052], [0.11, 0.03], [0.145, 0], [0.11, -0.03], [0.065, -0.052], [0.02, -0.06], [-0.03, -0.04], [-0.065, -0.007], [-0.145, -0.08], [-0.122, 0]]},
+        {"shape": "ball", "on": "spine", "at": [-0.075, 0.166, -0.262], "size": [0.014, 0.014, 0.008], "seg": 8, "colour": "main"}
+      ],
+      "Key": [
+        {"shape": "tube", "on": "spine", "loop": true, "at": [0, 0.225, -0.232], "turn": [-14, 180, 0], "seg": 8, "smooth": 4, "r": 0.02, "path": [[0.052, 0, 0], [0, 0.052, 0], [-0.052, 0, 0], [0, -0.052, 0]], "colour": "trim", "glow": 0.25},
+        {"shape": "plate", "on": "spine", "at": [0, 0.1, -0.256], "turn": [-14, 180, 0], "thick": 0.03, "colour": "trim", "glow": 0.25, "outline": [[-0.017, 0.08], [-0.017, -0.08], [0.07, -0.08], [0.07, -0.047], [0.017, -0.047], [0.017, -0.02], [0.055, -0.02], [0.055, 0.013], [0.017, 0.013], [0.017, 0.08]]}
+      ],
+      "Bolt": [
+        {"shape": "plate", "on": "spine", "at": [0, 0.15, -0.244], "turn": [-14, 180, 0], "thick": 0.03, "colour": "trim", "glow": 0.25, "outline": [[0.029, 0.145], [-0.087, -0.015], [-0.012, -0.015], [-0.036, -0.145], [0.087, 0.032], [0.012, 0.032]]}
+      ],
+      "Ring": [
+        {"shape": "tube", "on": "spine", "loop": true, "at": [0, 0.15, -0.244], "turn": [-14, 180, 0], "seg": 8, "smooth": 4, "r": 0.026, "path": [[0.1, 0, 0], [0.071, 0.071, 0], [0, 0.1, 0], [-0.071, 0.071, 0], [-0.1, 0, 0], [-0.071, -0.071, 0], [0, -0.1, 0], [0.071, -0.071, 0]], "colour": "trim", "glow": 0.25}
+      ]
+    }
+  },
+  "outfits": {
+    "rome": {
+      "style": {"kind": "facet"},
+      "parts": {
+        "top": [
+          {"shape": "limb", "chain": "body", "bend": 0.1, "drape": 0.5, "seg": 9, "colour": "main", "rings": [[0, 0.33, 0.31], [1.1, 0.27, 0.25], [1.27, 0.2, 0.19], [1.5, 0.22, 0.2], [1.8, 0.19, 0.17], [1.95, 0.1, 0.1]]},
+          {"shape": "limb", "chain": "body", "drape": 0.5, "seg": 9, "colour": "trim", "rings": [[-0.05, 0.335, 0.315], [0.35, 0.325, 0.305]]},
+          {"shape": "loft", "on": "spine", "seg": 9, "colour": "#6d4a2f", "rings": [[0.09, 0.222, 0.21], [0.15, 0.222, 0.21]]},
+          {"shape": "limb", "chain": "arm", "seg": 7, "colour": "main", "rings": [[-0.2, 0.05], [0, 0.085], [0.85, 0.105]]},
+          {"shape": "limb", "chain": "arm", "seg": 7, "colour": "skin", "rings": [[0.7, 0.052], [2, 0.045]]}
+        ],
+        "feet": [
+          {"shape": "box", "on": "foot", "at": [0, -0.07, 0.045], "size": [0.15, 0.06, 0.28], "colour": "boot", "colourRight": "trim"},
+          {"shape": "loft", "on": "foot", "seg": 7, "rings": [[0.02, 0.077], [0.05, 0.077]], "colour": "boot", "colourRight": "trim"},
+          {"shape": "loft", "on": "foot", "seg": 7, "rings": [[0.1, 0.08], [0.13, 0.08]], "colour": "boot", "colourRight": "trim"}
+        ],
+        "legs": [
+          {"shape": "limb", "chain": "leg", "seg": 7, "colour": "skin", "rings": [[0.3, 0.076], [1, 0.072], [2.1, 0.06]]}
+        ]
+      }
+    }
+  }
+}

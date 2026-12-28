@@ -1,0 +1,7 @@
+node_modules/
+shots/
+out/
+.DS_Store
+.env*
+/my-avatar.*
+examples/*.png

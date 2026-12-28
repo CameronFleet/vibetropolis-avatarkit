@@ -1,0 +1,45 @@
+{
+  "avatar": 1,
+  "id": "lighthouse",
+  "name": "Small Lighthouse",
+  "by": "Vibetropolis",
+  "about": "Left the coast. Still keeps an eye on things.",
+  "style": { "kind": "clay" },
+  "gait": { "kind": "heavy", "sway": 1.4 },
+  "colours": { "white": "#f3ecdc", "red": "#d43a2c", "navy": "#23325c", "lamp": "#ffd873", "dark": "#20222c" },
+  "rig": {
+    "hips": [0, 0.42, 0], "spine": [0, 0.5, 0], "head": [0, 1.25, 0],
+    "upperArm": [0.24, 0.98, 0], "lowerArm": [0.31, 0.77, 0], "hand": [0.33, 0.57, 0.03],
+    "upperLeg": [0.1, 0.42, 0], "lowerLeg": [0.1, 0.24, 0], "foot": [0.1, 0.07, 0]
+  },
+  "parts": {
+    "body": [
+      { "shape": "loft", "on": "spine", "rings": [[-0.12, 0.2], [-0.1, 0.28], [0.74, 0.175]], "smooth": 1, "seg": 26, "colour": "white", "mat": "dough" },
+      { "shape": "loft", "on": "spine", "rings": [[0.1, 0.26], [0.28, 0.2375]], "hollow": true, "smooth": 1, "seg": 26, "colour": "red", "mat": "dough" },
+      { "shape": "loft", "on": "spine", "rings": [[0.46, 0.215], [0.64, 0.1925]], "hollow": true, "smooth": 1, "seg": 26, "colour": "red", "mat": "dough" },
+      { "shape": "loft", "on": "head", "rings": [[0.02, 0.13], [0.24, 0.13]], "smooth": 1, "colour": "lamp", "mat": "light", "glow": 1 }
+    ],
+    "face": [
+      { "shape": "ball", "on": "head", "both": true, "at": [0.05, 0.15, 0.118], "size": [0.02, 0.028, 0.02], "colour": "dark" },
+      { "shape": "tube", "on": "head", "path": [[-0.04, 0.085, 0.125], [0, 0.068, 0.133], [0.04, 0.085, 0.125]], "r": 0.007, "colour": "dark" }
+    ],
+    "hat": [
+      { "shape": "loft", "on": "head", "rings": [[-0.02, 0.23], [0.02, 0.23]], "smooth": 1, "seg": 26, "colour": "navy" },
+      { "shape": "loft", "on": "head", "rings": [[0.235, 0.19], [0.27, 0.185], [0.4, 0.03]], "smooth": 2, "seg": 26, "colour": "red", "mat": "dough" },
+      { "shape": "ball", "on": "head", "at": [0, 0.42, 0], "size": 0.035, "colour": "navy" }
+    ],
+    "top": [
+      { "shape": "limb", "chain": "arm", "rings": [[0, 0.05, 0.05], [1, 0.042, 0.042], [2, 0.038, 0.038]], "colour": "navy", "mat": "knit" },
+      { "shape": "ball", "on": "hand", "at": [0, -0.04, 0], "size": 0.055, "colour": "white", "mat": "dough" }
+    ],
+    "legs": [
+      { "shape": "limb", "chain": "leg", "rings": [[0, 0.06, 0.06], [2, 0.05, 0.05]], "colour": "navy", "mat": "knit" }
+    ],
+    "feet": [
+      { "shape": "ball", "on": "foot", "at": [0, -0.07, 0.045], "size": [0.08, 0.09, 0.14], "cut": [0, 90], "colour": "dark", "mat": "leather" }
+    ],
+    "mark": [
+      { "shape": "plate", "on": "spine", "at": [0, -0.08, 0.272], "turn": [-7, 0, 0], "outline": [[-0.055, 0], [0.055, 0], [0.055, 0.12], [0.03, 0.155], [-0.03, 0.155], [-0.055, 0.12]], "thick": 0.02, "colour": "navy" }
+    ]
+  }
+}
