@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { wrap, painted } from './light.js';
 import { fit, JOINTS, PARENT, rest, MATS, SHELLS } from './body.js';
+import { animate, compile, rig } from './motion.js';
 import { pose, manner, cadence } from './gait.js';
 const M = Object.fromEntries(MATS.map((n, i) => [n, i])), is = n => `(abs(mt-${M[n]}.)<.5)`;
 const VP = 'attribute vec4 info;flat varying vec4 vI;varying float vI2;varying vec2 vU;varying vec3 vO;', VS = 'vI=info;vI2=info.w;vU=uv2;vO=position;';
@@ -89,9 +90,9 @@ export class Avatar {
   constructor(av, { look = 'hub', pick, colours, detail = 1, most, data, light = null } = {}) { this.most = most; this.style = look; this.g = new THREE.Group(); this.body = new THREE.Group(); this.g.add(this.body); this.grow = { value: new THREE.Vector4(1, 0, 0, 0) }; this.amb = light ? { value: Array.from({ length: 6 }, () => new THREE.Vector3()) } : null; this.ambK = light ? { value: 1 } : null; this.t = Math.random() * 60; this.ph = 0; this.v = 0; this.detail = detail; this.set(av, pick, colours, data); }
   set(av, pick, colours, data) {
     this.clear(); const out = av.outfits?.[this.style], a = this.av = out ? { ...av, style: out.style || av.style, parts: { ...av.parts, ...out.parts }, options: { ...av.options, ...out.options } } : av;
-    const q = this.data = data ?? fit(a, { detail: this.detail, pick, colours }, this.most), g = new THREE.BufferGeometry(), at = (n, v, k) => g.setAttribute(n, new THREE.BufferAttribute(v, k)); at('position', q.position, 3); at('normal', q.normal, 3); at('color', q.color, 3); at('uv2', q.uv, 2); at('info', q.info, 4); g.setAttribute('skinIndex', new THREE.Uint8BufferAttribute(q.joint, 4)); at('skinWeight', q.weight, 4); const I = { all: [], fur: [], jelly: [] }; for (let i = 0; i < q.index.length; i += 3) { const t = Math.round(q.info[q.index[i] * 4]), k = [q.index[i], q.index[i + 1], q.index[i + 2]]; I[t === M.jelly ? 'jelly' : 'all'].push(...k); if (t === M.fur) I.fur.push(...k); } const list = L => new THREE.BufferAttribute(q.index.constructor.from(L), 1); g.setIndex(list(I.all));
-    const own = { uGrow: this.grow }; if (this.amb) { own.uAmb = this.amb; own.uAmbK = this.ambK; } this.R = q.joints; this.gait = manner(a.gait); this.bones = JOINTS.map((n, i) => { const b = new THREE.Bone(), p = PARENT[i]; b.name = n; b.rotation.order = 'XYZ'; b.position.set(...(p < 0 ? this.R[i] : this.R[i].map((v, k) => v - this.R[p][k]))); return b; }); this.bones.forEach((b, i) => PARENT[i] >= 0 && this.bones[PARENT[i]].add(b));
-    const mat = material(a.style, own), m = this.mesh = new THREE.SkinnedMesh(g, mat); m.add(this.bones[0]); m.updateMatrixWorld(true); const sk = new THREE.Skeleton(this.bones); m.bind(sk); g.boundingSphere = m.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, q.height / 2, 0), Math.max(q.height * .75, .9)); m.castShadow = true; this.body.add(m); this.turns = new Float32Array(45);
+    const q = this.data = data ?? fit(a, { detail: this.detail, pick, colours }, this.most), bones = rig(q), g = new THREE.BufferGeometry(), at = (n, v, k) => g.setAttribute(n, new THREE.BufferAttribute(v, k)); at('position', q.position, 3); at('normal', q.normal, 3); at('color', q.color, 3); at('uv2', q.uv, 2); at('info', q.info, 4); g.setAttribute('skinIndex', new THREE.Uint8BufferAttribute(bones.joints, 4)); at('skinWeight', q.weight, 4); const I = { all: [], fur: [], jelly: [] }; for (let i = 0; i < q.index.length; i += 3) { const t = Math.round(q.info[q.index[i] * 4]), k = [q.index[i], q.index[i + 1], q.index[i + 2]]; I[t === M.jelly ? 'jelly' : 'all'].push(...k); if (t === M.fur) I.fur.push(...k); } const list = L => new THREE.BufferAttribute(q.index.constructor.from(L), 1); g.setIndex(list(I.all));
+    const own = { uGrow: this.grow }; if (this.amb) { own.uAmb = this.amb; own.uAmbK = this.ambK; } this.R = bones.rest; this.motion = compile(a.motion || q.motion, bones.names); this.emoteTime = -1; this.gait = manner(a.gait); this.bones = bones.names.map((n, i) => { const b = new THREE.Bone(), p = bones.parents[i]; b.name = n; b.rotation.order = 'XYZ'; b.position.set(...(p < 0 ? this.R[i] : this.R[i].map((v, k) => v - this.R[p][k]))); return b; }); this.bones.forEach((b, i) => bones.parents[i] >= 0 && this.bones[bones.parents[i]].add(b));
+    const mat = material(a.style, own), m = this.mesh = new THREE.SkinnedMesh(g, mat); m.add(this.bones[0]); m.updateMatrixWorld(true); const sk = new THREE.Skeleton(this.bones); m.bind(sk); g.boundingSphere = m.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, q.height / 2, 0), Math.max(q.height * .75, .9)); m.castShadow = true; this.body.add(m); this.turns = new Float32Array(this.bones.length * 3);
     if (a.style.kind === 'neon') { const h = this.halo = new THREE.SkinnedMesh(g, halo(own)); h.bind(sk, m.bindMatrix); h.boundingSphere = m.boundingSphere; h.renderOrder = 6; this.body.add(h); }
     // the same corners drawn once more: white edge, layers of fur, jelly
     const again = (mat, L, n) => { const h = n ? new THREE.InstancedBufferGeometry() : new THREE.BufferGeometry(); for (const k in g.attributes) h.setAttribute(k, g.attributes[k]); h.setIndex(L ? list(L) : g.index); if (n) h.instanceCount = n; const o = new THREE.SkinnedMesh(h, mat); Object.assign(mat.userData.u, own); o.bind(sk, m.bindMatrix); h.boundingSphere = o.boundingSphere = m.boundingSphere; this.body.add(o); (this.more ||= []).push(o); return o; };
@@ -101,8 +102,19 @@ export class Avatar {
     this.height = q.height; this.pose(0);
   }
   clear() { if (!this.mesh) return; this.body.clear(); this.mesh.geometry.dispose(); this.mesh.material.dispose(); this.mesh.skeleton.dispose(); this.halo?.material.dispose(); for (const o of this.more || []) { o.geometry.dispose(); o.material.dispose(); } this.more = null; this.lantern?.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); }); this.halo = this.lantern = this.mesh = null; }
-  pose(v) { const q = pose(this.R, this.gait, this.ph, v, this.t, this.turns, this.jump); for (let i = 0; i < 15; i++) this.bones[i].rotation.set(q.turns[i * 3], q.turns[i * 3 + 1], q.turns[i * 3 + 2]); this.bones[0].position.y = this.R[0][1] + q.up; if (this.lantern) { const h = this.bones[5]; h.updateWorldMatrix(true, false); E.setFromRotationMatrix(_m.extractRotation(h.matrixWorld).premultiply(_n.extractRotation(this.g.matrixWorld).transpose())); this.lantern.rotation.set(-E.x, 0, -E.z); } }
-  update(dt, v = 0) { this.t += dt; this.v += (v - this.v) * (1 - Math.exp(-10 * dt)); this.ph += cadence(this.R, this.gait, this.v) * dt * (this.v > .05 ? 1 : 0); const f = this.gait.frames; if (f) { this.wait = (this.wait || 0) - dt; if (this.wait > 0) return; this.wait = Math.max(0, this.wait + 1 / f); } this.pose(this.v); }
+  preview(dt, speed, action) {
+    this.previewTime = this.previewAction === action ? this.previewTime + dt : 0;
+    this.previewAction = action;
+    const phase = (this.previewTime % 1.6) / .8;
+    this.jump = action === 'jump' && phase < 1 ? { air: Math.min(1,phase*6,(1-phase)*6), rise: 1-2*phase } : null;
+    this.g.position.y = this.jump ? .4*phase*(1-phase) : 0;
+    if (action === 'emote' && this.motion?.emote && (this.emoteTime < 0 || this.emoteTime > this.motion.emote.seconds+.5)) this.emote();
+    if (action !== 'emote') this.emoteTime = -1;
+    this.update(dt, speed);
+  }
+  emote() { this.emoteTime = 0; }
+  pose(v) { const q = pose(this.R, this.gait, this.ph, v, this.t, this.turns, this.jump); animate(this.turns, this.motion, this.t, this.ph, v, this.jump, this.emoteTime); for (let i = 0; i < this.bones.length; i++) this.bones[i].rotation.set(q.turns[i * 3], q.turns[i * 3 + 1], q.turns[i * 3 + 2]); this.bones[0].position.y = this.R[0][1] + q.up; if (this.lantern) { const h = this.bones[5]; h.updateWorldMatrix(true, false); E.setFromRotationMatrix(_m.extractRotation(h.matrixWorld).premultiply(_n.extractRotation(this.g.matrixWorld).transpose())); this.lantern.rotation.set(-E.x, 0, -E.z); } }
+  update(dt, v = 0) { this.t += dt; if (this.emoteTime >= 0) this.emoteTime += dt; this.v += (v - this.v) * (1 - Math.exp(-10 * dt)); this.ph += cadence(this.R, this.gait, this.v) * dt * (this.v > .05 ? 1 : 0); const f = this.gait.frames; if (f) { this.wait = (this.wait || 0) - dt; if (this.wait > 0) return; this.wait = Math.max(0, this.wait + 1 / f); } this.pose(this.v); }
   dispose() { this.clear(); this.g.removeFromParent(); }
 }
 const _m = new THREE.Matrix4(), _n = new THREE.Matrix4();

@@ -83,13 +83,14 @@ export const LIMIT = 5000;
 // detail 1 = close up, 0 = far. Returns plain arrays: one skin for the whole figure, up to four joints per corner.
 export function build(av, opts = {}) {
   const { detail = 1, pick, colours, only } = opts;
-  const R = rest(av.rig), pal = { ...av.colours, ...colours }, col = c => rgb(pal[c] || c), G = { position: [], normal: [], color: [], uv: [], info: [], joint: [], weight: [], index: [] }, count = {}; let fur = 0;
+  const R = rest(av.rig), pal = { ...av.colours, ...colours }, col = c => rgb(pal[c] || c), G = { position: [], normal: [], color: [], uv: [], info: [], joint: [], weight: [], index: [] }, count = {}; let fur = 0; const props = [];
   for (const p of worn(av, pick)) {
     if (only && !only(p)) continue; if (p.fine && detail < .5) continue;
     const sided = p.shape === 'limb' ? p.chain !== 'body' : !['hips', 'spine', 'head'].includes(p.on) && !/^(left|right)/.test(p.on), sides = p.side ? [p.side] : sided || p.both ? ['left', 'right'] : [null];
     for (const side of sides) {
       const flip = side === 'right', s = make[p.shape](p, detail, R, side, col), jn = p.shape === 'limb' ? 0 : J[sided ? side + p.on[0].toUpperCase() + p.on.slice(1) : p.on], o = p.shape === 'limb' ? [0, 0, 0] : R[jn], tr = p.turn && p.turn.map(v => v / 180 * Math.PI), at = p.at || [0, 0, 0], b = G.position.length / 3, c = col((flip && p.colourRight) || p.colour || '#ffffff'), mt = Math.max(0, MATS.indexOf(p.mat || 'plain')), glow = p.glow || 0, sh = p.shine ?? -1, k = p.scale || 1;
       if (p.push) push(s, p.push); if (p.lining) line(s, col(p.lining), c); if (p.mat === 'fur') fur += s.I.length / 3;
+      if (p.swing) props.push({ name: p.swing, parent: jn, pivot: add(o, at), start: b*4, end: (b+s.P.length)*4 });
       const dl = p.drape || 0, hip = R[0][1], leg = R[9][1] - R[11][1];
       for (let i = 0; i < s.P.length; i++) {
         let v = s.P[i], n = s.N[i]; if (!s.abs) { if (k !== 1) v = mul(v, k); if (tr) { v = turn(v, tr); n = turn(n, tr); } v = add(v, at); if (flip) { v = [-v[0], v[1], v[2]]; n = [-n[0], n[1], n[2]]; } v = add(v, o); }
@@ -103,5 +104,5 @@ export function build(av, opts = {}) {
   }
   if (opts.shade !== false) openness(G.position, G.normal, G.index).forEach((v, i) => G.info[i * 4 + 3] = v);
   const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let i = 0; i < G.position.length; i++) { lo[i % 3] = Math.min(lo[i % 3], G.position[i]); hi[i % 3] = Math.max(hi[i % 3], G.position[i]); }
-  return { joints: R, lo, hi, height: hi[1], triangles: G.index.length / 3 + fur * SHELLS, count, position: new Float32Array(G.position), normal: new Float32Array(G.normal), color: new Float32Array(G.color), uv: new Float32Array(G.uv), info: new Float32Array(G.info), joint: new Uint8Array(G.joint), weight: new Float32Array(G.weight), index: G.position.length / 3 > 65535 ? new Uint32Array(G.index) : new Uint16Array(G.index) };
+  return { joints: R, ...(props.length ? { props } : {}), ...(av.motion ? { motion: av.motion } : {}), lo, hi, height: hi[1], triangles: G.index.length / 3 + fur * SHELLS, count, position: new Float32Array(G.position), normal: new Float32Array(G.normal), color: new Float32Array(G.color), uv: new Float32Array(G.uv), info: new Float32Array(G.info), joint: new Uint8Array(G.joint), weight: new Float32Array(G.weight), index: G.position.length / 3 > 65535 ? new Uint32Array(G.index) : new Uint16Array(G.index) };
 }

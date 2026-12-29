@@ -135,3 +135,28 @@ Public review checks appearance and originality. A person reviews flagged design
 ## Handing in
 
 Try your JSON privately in Settings → Change Avatar → My avatar. Where publishing is enabled, sign in and submit from there. See [LICENCE.md](LICENCE.md) for the kit’s terms.
+
+## Custom animation
+
+Add an optional top-level `motion` object to a v1 avatar. Paste the file into the viewer and try Stand, Walk, Run, Jump and Emote. In the street use **V → Signature move** or the 🎉 reaction. In a supported 3D game open the V tab and choose **Signature move** while on foot.
+
+This example goes alongside `gait` and `parts`. It tilts the head while resting and waves the left arm on demand.
+
+```
+"motion": {
+  "idle": {"seconds": 4, "keys": [{}, {"head":[0,16,-8]}, {}, {"head":[0,-12,6]}]},
+  "walk": {"keys": [{"spine":[0,5,0]}, {"spine":[0,-5,0]}]},
+  "run": {"keys": [{"spine":[7,8,0]}, {"spine":[7,-8,0]}]},
+  "jump": {"keys": [{"leftUpperArm":[0,0,35]}, {"leftUpperArm":[0,0,70]}, {}]},
+  "emote": {"seconds": 2, "keys": [
+    {"leftUpperArm":[0,0,100]}, {"leftUpperArm":[0,0,140]},
+    {"leftUpperArm":[0,0,110]}, {"leftUpperArm":[0,0,140]}
+  ]}
+}
+```
+
+- Each clip is optional. Use 2–8 evenly spaced keys per clip, at most 24 total. Each key adds rotations in degrees around local X, Y, Z in that order. Omitted joints add zero. Use `"ease":"smooth"` (default) or `"ease":"linear"`.
+- Idle loops every 4 seconds by default. Walk and run loop with the stride. Jump follows ascent and descent. Emote plays once for 2 seconds by default. Jump and emote ease in from and out to the underlying pose. Only idle and emote take `seconds`, minimum 0.6 and at least 0.14 per key, maximum 12 for idle or 3 for emote.
+- Per-axis limits are ±65 for `head`, ±35 for `spine`, ±150 for `leftUpperArm`, `leftLowerArm`, `leftHand` and their right counterparts, ±25 for `leftUpperLeg`, `leftLowerLeg`, `leftFoot` and their right counterparts. Keep feet planted. The game controls travel and jump height.
+- To wag a tail or flap wings, give a single rigid base part `"swing":"propA"` and animate `"propA":[0,20,0]` in the keys. A second part can use `propB`. Mount on hips, spine or head with no mirroring, draping or limb shape. The pivot is the part’s `at` position. Build the shape out from that pivot. Limit each angle to ±120.
+- Submit the complete JSON. Changes to motion need review like changes to the model. No scripts, external files or custom physics.
