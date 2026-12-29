@@ -18,6 +18,8 @@ export interface Avatar {
   style: Style;
   /** [works] How it stands, walks and runs. Default easy. */
   gait?: Gait;
+  /** [works] Additive XYZ rotations in degrees, 24 keys total. */
+  motion?: Partial<Record<'idle' | 'walk' | 'run' | 'jump' | 'emote', MotionClip>>;
   /** [works] Your palette: a name and '#rrggbb'. Parts use the names, so that one change recolours everything. */
   colours: Record<string, string>;
   /** [works] Where nine joints are when the figure stands still. The right side is the mirror of the left. */
@@ -91,6 +93,14 @@ export interface Gait {
   /** [works] Degrees the arms stick out, 0 to 85. */ spread?: number;
   /** [works] Degrees it stoops, 0 to 40. */ hunch?: number;
 }
+export interface MotionClip {
+  /** [works] Two to eight evenly spaced poses. Unspecified joints have zero offset. */
+  keys: Array<Partial<Record<'head' | 'spine' | 'leftUpperArm' | 'rightUpperArm' | 'leftLowerArm' | 'rightLowerArm' | 'leftHand' | 'rightHand' | 'leftUpperLeg' | 'rightUpperLeg' | 'leftLowerLeg' | 'rightLowerLeg' | 'leftFoot' | 'rightFoot' | 'propA' | 'propB', [number, number, number]>>>;
+  /** [works] Idle or emote only. Other clips follow the game. */
+  seconds?: number;
+  /** [works] Smooth by default. */
+  ease?: 'smooth' | 'linear';
+}
 export interface GaitKind {
   /** [works] Relaxed. The default. */ easy: 1; /** [works] */ bouncy: 1; /** [works] Knees and elbows hardly bend. */ stiff: 1; /** [works] Slow and swaying. */ heavy: 1;
   /** [works] */ light: 1; /** [works] For square bodies. */ blocky: 1; /** [works] A clockwork toy. */ windup: 1; /** [works] Hardly any legs, for long robes. */ float: 1;
@@ -98,6 +108,8 @@ export interface GaitKind {
 
 /** One piece of the figure. These fields work for every shape; each shape adds its own. */
 export interface Part {
+  /** [works] Rotate one rigid accessory around its at point, on head, spine or hips. */
+  swing?: 'propA' | 'propB';
   /** [works] */
   shape: 'ball' | 'loft' | 'limb' | 'tube' | 'box' | 'plate' | 'pixels';
   /** [works] The joint it hangs on, by its name in the rig. Not for a limb. On an arm or leg joint the part is made for both sides, mirrored. 'leftHand' or 'rightFoot' name one side. */

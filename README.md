@@ -10,6 +10,12 @@ Build a character who can walk down the street and into a game. **One JSON file*
 
 **[Add an avatar ↗](https://vibetropolis.com/#add-avatar) · [Character guide](AVATARS.md) · [Format](format.d.ts) · [Examples](examples) · [Contribute](CONTRIBUTING.md) · [GameKit ↗](https://github.com/CameronFleet/vibetropolis-gamekit)**
 
+## Try it in your browser
+
+[Open the 3D viewer](https://vibetropolis.com/avatarkit/) or build the same single HTML file locally below. Choose **Your own**, paste an avatar from a chat assistant and press **Check and show**. Drag to turn, pinch to zoom and try Stand, Walk and Run. Reopen **Your own** to save the JSON. Viewing a file keeps it local.
+
+For ChatGPT, Meta AI or another chat assistant, [copy the prompt and example](https://vibetropolis.com/#add-avatar). Describe the silhouette, colours and movement you want. If a check fails, paste the errors back into the same chat and ask for the full corrected JSON.
+
 ## Meet the cast
 
 Install [Bun](https://bun.sh) and build the viewer.
@@ -50,6 +56,6 @@ Run the same command after each change. The checker reports the height, triangle
 
 Working with an agent? Give it [AVATARS.md](AVATARS.md) and a description of what someone should recognise from across the street.
 
-Anyone can [contribute to AvatarKit](CONTRIBUTING.md). Adding a character to the city is a separate human review. There’s no public upload form yet.
+Anyone can [contribute to AvatarKit](CONTRIBUTING.md). Public use requires a separate review. Where publishing is enabled, submit from Settings → Change Avatar → My avatar.
 
 Your character stays yours. See the [kit licence](LICENCE.md).
