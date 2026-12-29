@@ -130,8 +130,8 @@ Refused at once: anything that isn't a plain number, word or list, web addresses
 
 ## What a program can't check
 
-A person looks at every character before others see it. It is turned down if it shows a real person, a known character, a brand or a logo, or anything sexual, hateful or cruel. Say honestly in one line what it was inspired by.
+Public review checks appearance and originality. A person reviews flagged designs. It is turned down if it shows a real person, a known character, a brand or a logo, or anything sexual, hateful or cruel. Say honestly in one line what it was inspired by.
 
 ## Handing in
 
-Send the checked JSON and a sentence about your inspiration to your Vibetropolis contact if invited. There is no public upload form yet. See [LICENCE.md](LICENCE.md) for the kit’s terms.
+Try your JSON privately in Settings → Change Avatar → My avatar. Where publishing is enabled, sign in and submit from there. See [LICENCE.md](LICENCE.md) for the kit’s terms.

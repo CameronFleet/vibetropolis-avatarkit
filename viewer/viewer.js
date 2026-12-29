@@ -13,9 +13,31 @@ function names() { const w = $('#who'); w.replaceChildren(); for (const av of [.
 names(); show(AVATARS[new URLSearchParams(location.search).get('me')] || Object.values(AVATARS)[0]);
 for (const b of document.querySelectorAll('#move button')) b.onclick = () => { speed = +b.dataset.v; for (const o of document.querySelectorAll('#move button')) o.setAttribute('aria-pressed', o === b); };
 $('#open').onclick = () => $('#own').showModal(); $('#close').onclick = () => $('#own').close();
-$('#file').onchange = async e => { const f = e.target.files[0]; if (f) { if (f.size > 400000) return say({ ok: false, errors: ['file: too big'], notes: [] }); $('#text').value = await f.text(); test(); } }; $('#test').onclick = () => test();
-function say(r) { const o = $('#said'); o.replaceChildren(); const h = document.createElement('p'); h.textContent = r.ok ? 'It passes every check a program can do. People still look at each one before it goes live.' : `${r.errors.length} ${r.errors.length === 1 ? 'thing has' : 'things have'} to change:`; o.append(h); const u = document.createElement('ul'); for (const t of [...r.errors, ...r.notes.map(n => 'Note: ' + n)]) { const l = document.createElement('li'); l.textContent = t; u.append(l); } if (u.children.length) o.append(u); }
-function test() { const r = check($('#text').value); say(r); if (r.ok) { own = r.avatar; if (AVATARS[own.id]) own = { ...own, id: own.id + '-2' }; names(); show(own); } }
+$('#file').onchange = async e => { const f = e.target.files[0]; if (f) { $('#save').hidden = true; e.target.value = ''; if (f.size > 200000) return say({ ok: false, errors: ['file: too big'], notes: [] }); $('#text').value = await f.text(); test(); } }; $('#test').onclick = () => test();
+function say(r) { const o = $('#said'); o.replaceChildren(); const h = document.createElement('p'); h.textContent = r.ok ? 'Local checks passed. Close this panel to try the movement controls. Public review is separate.' : `${r.errors.length} ${r.errors.length === 1 ? 'thing has' : 'things have'} to change:`; o.append(h); const u = document.createElement('ul'); for (const t of [...r.errors, ...r.notes.map(n => 'Note: ' + n)]) { const l = document.createElement('li'); l.textContent = t; u.append(l); } if (u.children.length) o.append(u); }
+$('#text').oninput = () => { $('#save').hidden = true; $('#said').replaceChildren(); };
+function test() {
+  const input = $('#text');
+  const block = /^\s*```(?:json)?\s*([\s\S]*?)\s*```\s*$/i.exec(input.value);
+  if (block) input.value = block[1];
+  const r = check(input.value);
+  say(r);
+  $('#save').hidden = !r.ok;
+  if (!r.ok) return;
+  own = r.avatar;
+  if (Object.hasOwn(AVATARS, own.id)) own = { ...own, id: own.id + '-2' };
+  names(); show(own);
+  $('#own').close();
+}
+$('#save').onclick = () => {
+  const r = check($('#text').value);
+  if (!r.ok) return say(r);
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([$('#text').value], { type: 'application/json' }));
+  link.download = r.avatar.id + '.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};
 cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); fingers.set(e.pointerId, [e.clientX, e.clientY]); down = [e.clientX, e.clientY]; spin = false; };
 cv.onpointermove = e => { const p = fingers.get(e.pointerId); if (!p) return; if (fingers.size === 2) { const o = [...fingers].find(([k]) => k !== e.pointerId)[1], a = Math.hypot(p[0] - o[0], p[1] - o[1]), b = Math.hypot(e.clientX - o[0], e.clientY - o[1]); near = Math.min(1.35, Math.max(.35, near * a / (b || 1))); } else { yaw -= (e.clientX - p[0]) * .009; high = Math.min(.9, Math.max(-.02, high + (e.clientY - p[1]) * .004)); } fingers.set(e.pointerId, [e.clientX, e.clientY]); };
 cv.onpointerup = cv.onpointercancel = e => fingers.delete(e.pointerId); cv.addEventListener('wheel', e => { if (KIT && !e.ctrlKey) return; e.preventDefault(); near = Math.min(1.35, Math.max(.35, near * Math.exp(e.deltaY * .001))); }, { passive: false });
