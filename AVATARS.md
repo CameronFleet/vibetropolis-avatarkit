@@ -138,7 +138,7 @@ Try your JSON privately in Settings → Change Avatar → My avatar. Where publi
 
 ## Custom animation
 
-Add an optional top-level `motion` object to a v1 avatar. Paste the file into the viewer and try Stand, Walk, Run, Jump and Emote. In the street use **V → Signature move** or the 🎉 reaction. In a supported 3D game open the V tab and choose **Signature move** while on foot.
+Add an optional top-level `motion` object to a v1 avatar. Paste the file into the viewer and try Idle, Walk, Run, Jump and Signature. Signature plays the optional `motion.emote` clip. In the street use **V → Signature move** or the 🎉 reaction. In a supported 3D game open the V tab and choose **Signature move** while on foot.
 
 This example goes alongside `gait` and `parts`. It tilts the head while resting and waves the left arm on demand.
 
