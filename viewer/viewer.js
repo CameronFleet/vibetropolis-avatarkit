@@ -8,8 +8,11 @@ const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40).rotateX(-Math.PI / 
 let mirror = true, me = null, speed = 0, yaw = .5, high = .12, near = 1, spin = true, last = 0, down = null, own = null; const fingers = new Map();
 const PICK = { hair: 0, mark: 0 };
 let previewAction = '';
-function show(av) { me?.dispose(); me = new Avatar(av, { pick: PICK }); $('#move [data-v="emote"]').disabled = !av.motion?.emote;
-if (previewAction === 'emote' && !av.motion?.emote) $('#move [data-v="0"]').click(); scene.add(me.g); me.grow.value.set(0, 0, 0, 0); $('#name').textContent = av.name; $('#about').textContent = av.about || ''; const r = check(av), f = r.facts; $('#facts').textContent = f ? `${f.triangles.toLocaleString('en-GB')} triangles, ${f.height} m, ${f.kb} KB` : ''; for (const b of document.querySelectorAll('#who button')) b.setAttribute('aria-pressed', b.dataset.id === av.id); }
+function show(av) { me?.dispose(); me = new Avatar(av, { pick: PICK }); const signature = $('#move [data-v="emote"]');
+signature.disabled = !me.motion?.emote;
+signature.title = signature.disabled ? 'This avatar has no signature emote' : 'Play signature emote';
+signature.setAttribute('aria-label', signature.disabled ? 'Signature unavailable for this avatar' : 'Signature');
+if (previewAction === 'emote' && signature.disabled) $('#move [data-v="0"]').click(); scene.add(me.g); me.grow.value.set(0, 0, 0, 0); $('#name').textContent = av.name; $('#about').textContent = av.about || ''; const r = check(av), f = r.facts; $('#facts').textContent = f ? `${f.triangles.toLocaleString('en-GB')} triangles, ${f.height} m, ${f.kb} KB` : ''; for (const b of document.querySelectorAll('#who button')) b.setAttribute('aria-pressed', b.dataset.id === av.id); }
 const KIT = parent !== window && location.hash === '#kit';
 function names() { const w = $('#who'); w.replaceChildren(); for (const av of [...Object.values(AVATARS), ...(own ? [own] : [])]) { const b = document.createElement('button'); b.textContent = av === own ? av.name + ' (yours)' : av.name; b.dataset.id = av.id; b.onclick = () => show(av); w.append(b); } }
 names(); show(AVATARS[new URLSearchParams(location.search).get('me')] || Object.values(AVATARS)[0]);

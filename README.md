@@ -12,7 +12,7 @@ Build a character who can walk down the street and into a game. **One JSON file*
 
 ## Try it in your browser
 
-[Open the 3D viewer](https://vibetropolis.com/avatarkit/) or build the same single HTML file locally below. Choose **Your own**, paste an avatar from a chat assistant and press **Check and show**. Drag to turn, pinch to zoom and try Stand, Walk and Run. Reopen **Your own** to save the JSON. Viewing a file keeps it local.
+[Open the 3D viewer](https://vibetropolis.com/avatarkit/) or build the same single HTML file locally below. Choose **Your own**, paste an avatar from a chat assistant and press **Check and show**. Drag to turn, pinch to zoom and try Idle, Walk, Run, Jump and Signature. Select Fish Coat to see its signature wave. Reopen **Your own** to save the JSON. Viewing a file keeps it local.
 
 For ChatGPT, Meta AI or another chat assistant, [copy the prompt and example](https://vibetropolis.com/#add-avatar). Describe the silhouette, colours and movement you want. If a check fails, paste the errors back into the same chat and ask for the full corrected JSON.
 

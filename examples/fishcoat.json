@@ -5,6 +5,7 @@
   "by": "Vibetropolis",
   "about": "Knitted coat, odd boots, never lost.",
   "style": {"kind": "clay", "size": 1},
+  "motion": {"emote": {"seconds":2,"keys":[{"head":[0,0,-10],"leftUpperArm":[0,0,115]},{"leftUpperArm":[0,0,145]},{"head":[0,0,-8],"leftUpperArm":[0,0,123]},{"leftUpperArm":[0,0,145]},{"head":[0,0,-8],"leftUpperArm":[0,0,123]},{"leftUpperArm":[0,0,145]}]}},
   "gait": {"kind": "bouncy"},
   "colours": {"skin": "#c48a62", "hair": "#2a1f33", "main": "#2447c9", "trim": "#f2c230", "legs": "#2b2730", "boot": "#f4f0e6"},
   "rig": {"hips": [0, 0.5, 0], "spine": [0, 0.68, 0], "head": [0, 1.13, 0], "upperArm": [0.2, 1.01, 0], "lowerArm": [0.27, 0.835, 0], "hand": [0.325, 0.675, 0], "upperLeg": [0.125, 0.5, 0], "lowerLeg": [0.13, 0.3, 0], "foot": [0.135, 0.1, 0]},
